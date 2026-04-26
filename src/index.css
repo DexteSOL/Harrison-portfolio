@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#030712] text-[#f9fafb] font-sans antialiased overflow-x-hidden m-0;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-3xl;
+  }
+
+  .glow {
+    @apply shadow-[0_0_20px_rgba(34,211,238,0.15)];
+  }
+
+  .text-gradient {
+    @apply bg-linear-to-br from-cyan-400 to-blue-600 bg-clip-text text-transparent;
+  }
+
+  .orb {
+    @apply absolute rounded-full blur-[80px] -z-10 opacity-15;
+  }
+}
+
+/* Custom Orb Animations */
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -20px); }
+}
+
+.animate-orb {
+  animation: orbFloat 10s ease-in-out infinite;
+}
